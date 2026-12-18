@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Fuera del área</title>
+    <link>https://yorchonthebit.github.io/p12-cordon-jorge/</link>
+    <description>Reglas, medidas e historia del fútbol, sin tecnicismos.</description>
+    <language>es-es</language>
+    <lastBuildDate>Fri, 18 Dec 2026 17:00:00 +0100</lastBuildDate>
+    <atom:link href="https://yorchonthebit.github.io/p12-cordon-jorge/rss.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Cuánto mide un campo de fútbol</title>
+      <link>https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-18-medidas-campo.html</link>
+      <guid>https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-18-medidas-campo.html</guid>
+      <pubDate>Fri, 18 Dec 2026 17:00:00 +0100</pubDate>
+      <description><![CDATA[
+        <p>No todos los campos miden lo mismo, pero las áreas y las porterías sí.</p>
+        <p><img src="https://yorchonthebit.github.io/p12-cordon-jorge/img/campo.png" alt="Dibujo de un campo de fútbol con sus medidas"></p>
+      ]]></description>
+    </item>
+
+    <item>
+      <title>Empieza el blog</title>
+      <link>https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-18-hola.html</link>
+      <guid>https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-18-hola.html</guid>
+      <pubDate>Fri, 18 Dec 2026 16:50:00 +0100</pubDate>
+      <description>De qué va este blog y cada cuánto se actualiza.</description>
+    </item>
+  </channel>
+</rss>

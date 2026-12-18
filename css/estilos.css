@@ -1,0 +1,30 @@
+body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+}
+
+header {
+  border-bottom: 3px solid #C55A11;
+  margin-bottom: 24px;
+}
+
+article {
+  margin-bottom: 24px;
+}
+
+time {
+  color: #5b6770;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #A34A0E;
+}
