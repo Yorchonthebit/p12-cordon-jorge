@@ -3,12 +3,21 @@
   <id>https://yorchonthebit.github.io/p12-cordon-jorge/</id>
   <title>Fuera del área</title>
   <subtitle>Reglas, medidas e historia del fútbol, sin tecnicismos.</subtitle>
-  <updated>2026-12-18T17:00:00+01:00</updated>
+  <updated>2026-12-23T10:00:00+01:00</updated>
   <author>
     <name>Jorge</name>
   </author>
   <link href="https://yorchonthebit.github.io/p12-cordon-jorge/" rel="alternate" type="text/html"/>
   <link href="https://yorchonthebit.github.io/p12-cordon-jorge/atom.xml" rel="self" type="application/atom+xml"/>
+
+  <entry>
+    <id>https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-23-decano.html</id>
+    <title>El club más antiguo de España cumple años</title>
+    <updated>2026-12-23T10:00:00+01:00</updated>
+    <published>2026-12-23T10:00:00+01:00</published>
+    <link href="https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-23-decano.html"/>
+    <summary>El Recreativo de Huelva se fundó un 23 de diciembre.</summary>
+  </entry>
 
   <entry>
     <id>https://yorchonthebit.github.io/p12-cordon-jorge/entradas/2026-12-18-medidas-campo.html</id>
