@@ -1,0 +1,40 @@
+name: Publicar entradas
+
+on:
+  schedule:
+    - cron: '5 9,11,14,18 29 12 *'
+    - cron: '5 9,11,14,18 2,4,6 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Publicar la entrada que toca
+        run: |
+          HOY=$(TZ=Europe/Madrid date +%Y-%m-%d)
+          git fetch origin programadas || exit 0
+          git show origin/programadas:programadas.tar.xz > /tmp/p.txz
+          mkdir -p /tmp/p
+          tar xJf /tmp/p.txz -C /tmp/p
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          for d in $(ls /tmp/p | sort); do
+            if [[ "$d" > "$HOY" ]]; then break; fi
+            ENTRADA=$(ls /tmp/p/$d/entradas)
+            if [ -f "entradas/$ENTRADA" ]; then continue; fi
+            MENSAJE=$(cat /tmp/p/$d/.mensaje)
+            rm /tmp/p/$d/.mensaje
+            cp -r /tmp/p/$d/. .
+            git add -A
+            git commit -m "$MENSAJE"
+          done
+          git push origin main
