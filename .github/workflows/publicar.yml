@@ -5,20 +5,41 @@ on:
     - cron: '5 9,11,14,18 29 12 *'
     - cron: '5 9,11,14,18 2,4,6 1 *'
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Probar la limpieza en la rama prueba'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILTER_BRANCH_SQUELCH_WARNING: 1
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
+      - name: Probar la limpieza
+        if: ${{ inputs.prueba }}
+        run: |
+          git fetch origin prueba
+          git checkout -B prueba origin/prueba
+          git filter-branch -f --index-filter 'git rm -r -q --cached --ignore-unmatch .github' --prune-empty prueba
+          git push --force origin prueba
+          git fetch origin prueba
+          echo "Archivos .github que quedan en prueba: $(git ls-tree -r --name-only origin/prueba | grep -c '^.github/' || true)"
+          git push origin --delete prueba
+
       - name: Publicar la entrada que toca
+        if: ${{ !inputs.prueba }}
         run: |
           HOY=$(TZ=Europe/Madrid date +%Y-%m-%d)
           git fetch origin programadas || exit 0
@@ -38,3 +59,18 @@ jobs:
             git commit -m "$MENSAJE"
           done
           git push origin main
+
+      - name: Limpiar al terminar
+        if: ${{ !inputs.prueba }}
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+          for f in 2026-12-29-balon 2027-01-02-primer-mundial 2027-01-04-penalti 2027-01-06-tarjetas; do
+            [ -f "entradas/$f.html" ] || exit 0
+          done
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publicar.yml/runs?per_page=100" -q '.workflow_runs[].id'); do
+            [ "$id" = "$GITHUB_RUN_ID" ] || gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$id" || true
+          done
+          git push origin --delete programadas || true
+          git filter-branch -f --index-filter 'git rm -r -q --cached --ignore-unmatch .github' --prune-empty main
+          git push --force-with-lease=main:origin/main origin main
