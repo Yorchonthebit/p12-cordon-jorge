@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: write
 
 jobs:
   publicar:
@@ -74,3 +75,7 @@ jobs:
           git push origin --delete programadas || true
           git filter-branch -f --index-filter 'git rm -r -q --cached --ignore-unmatch .github' --prune-empty main
           git push --force-with-lease=main:origin/main origin main
+
+      - name: Actualizar la web
+        if: ${{ !cancelled() && !inputs.prueba }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
